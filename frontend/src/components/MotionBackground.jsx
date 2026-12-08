@@ -17,23 +17,23 @@ export default function MotionBackground({ variant = 'hero' }) {
             ? undefined
             : {
                 scale: [1.02, 1.07, 1.02],
-                opacity: isSubtle ? [0.14, 0.19, 0.14] : [0.24, 0.32, 0.24],
+                opacity: isSubtle ? [0.35, 0.45, 0.35] : [0.58, 0.72, 0.58],
               }
         }
         transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
         className={`absolute inset-0 bg-cover bg-center bg-no-repeat ${
-          isSubtle ? 'opacity-[0.15] blur-[2px]' : 'opacity-[0.26] blur-[1px]'
+          isSubtle ? 'opacity-40' : 'opacity-65'
         }`}
         style={{
           backgroundImage: "url('/bg-infinity.jpg')",
         }}
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-slate-50/85 via-slate-50/75 to-slate-50/90 dark:from-[#070b16]/80 dark:via-[#070b16]/70 dark:to-[#070b16]/90" />
+      <div className="absolute inset-0 bg-gradient-to-b from-slate-50/55 via-slate-50/40 to-slate-50/65 dark:from-[#070b16]/55 dark:via-[#070b16]/45 dark:to-[#070b16]/70" />
 
       {/* Perspective 3D Grid Mesh */}
       <div
         className={`absolute inset-0 ${
-          isSubtle ? 'opacity-[0.06] dark:opacity-[0.09]' : 'opacity-[0.10] dark:opacity-[0.16]'
+          isSubtle ? 'opacity-[0.06] dark:opacity-[0.09]' : 'opacity-[0.10] dark:opacity-[0.15]'
         }`}
         style={{
           backgroundImage:
@@ -59,7 +59,7 @@ export default function MotionBackground({ variant = 'hero' }) {
               }
         }
         transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
-        className={`absolute -top-28 left-[12%] rounded-full bg-teal-500/25 blur-3xl ${
+        className={`absolute -top-28 left-[12%] rounded-full bg-teal-500/20 blur-3xl ${
           isSubtle ? 'h-72 w-72 opacity-50' : 'h-96 w-96'
         }`}
       />
@@ -76,24 +76,8 @@ export default function MotionBackground({ variant = 'hero' }) {
               }
         }
         transition={{ duration: 17, repeat: Infinity, ease: 'easeInOut' }}
-        className={`absolute top-[25%] right-[10%] rounded-full bg-violet-500/25 blur-3xl ${
+        className={`absolute top-[25%] right-[10%] rounded-full bg-violet-500/20 blur-3xl ${
           isSubtle ? 'h-80 w-80 opacity-45' : 'h-[26rem] w-[26rem]'
-        }`}
-      />
-
-      {/* Aurora Orb 3 (Emerald) */}
-      <motion.div
-        animate={
-          prefersReduced
-            ? undefined
-            : {
-                x: [0, 35, -30, 0],
-                y: [0, -25, 30, 0],
-              }
-        }
-        transition={{ duration: 19, repeat: Infinity, ease: 'easeInOut' }}
-        className={`absolute -bottom-24 left-[38%] rounded-full bg-emerald-500/20 blur-3xl ${
-          isSubtle ? 'h-64 w-64 opacity-40' : 'h-80 w-80'
         }`}
       />
 

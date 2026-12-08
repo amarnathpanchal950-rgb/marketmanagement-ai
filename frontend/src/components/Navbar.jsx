@@ -1,15 +1,15 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { Menu, Moon, Sparkles, Sun, X } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
 
 const NAV_LINKS = [
-  { label: 'Features', href: '#features' },
-  { label: 'How it Works', href: '#how-it-works' },
-  { label: 'Pricing', href: '#pricing' },
-  { label: 'Compare', href: '#compare' },
-  { label: 'FAQ', href: '#faq' },
+  { label: 'Home', to: '/', end: true },
+  { label: 'Features', to: '/features' },
+  { label: 'How it Works', to: '/how-it-works' },
+  { label: 'Pricing', to: '/pricing' },
+  { label: 'FAQ', to: '/faq' },
 ];
 
 export default function Navbar() {
@@ -31,13 +31,20 @@ export default function Navbar() {
 
         <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7">
           {NAV_LINKS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="text-sm font-medium text-slate-600 transition hover:text-teal-500 dark:text-slate-300 dark:hover:text-teal-400"
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.end}
+              className={({ isActive }) =>
+                `text-sm font-medium transition ${
+                  isActive
+                    ? 'text-teal-500 font-semibold'
+                    : 'text-slate-600 hover:text-teal-500 dark:text-slate-300 dark:hover:text-teal-400'
+                }`
+              }
             >
               {item.label}
-            </a>
+            </NavLink>
           ))}
         </nav>
 
@@ -86,14 +93,19 @@ export default function Navbar() {
           className="md:hidden border-t border-slate-200/70 bg-white/95 px-4 py-4 space-y-3 dark:border-white/10 dark:bg-[#070b16]/95"
         >
           {NAV_LINKS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.end}
               onClick={() => setMobileOpen(false)}
-              className="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200"
+              className={({ isActive }) =>
+                `block py-1.5 text-sm font-medium ${
+                  isActive ? 'text-teal-500 font-semibold' : 'text-slate-700 dark:text-slate-200'
+                }`
+              }
             >
               {item.label}
-            </a>
+            </NavLink>
           ))}
           {!user && (
             <div className="pt-2 flex flex-col gap-2">
