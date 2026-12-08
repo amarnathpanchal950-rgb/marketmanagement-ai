@@ -1,4 +1,5 @@
-const API_BASE = (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/+$/, '');
+const DEFAULT_API = import.meta.env.PROD ? '' : 'http://localhost:8000';
+const API_BASE = (import.meta.env.VITE_API_URL || DEFAULT_API).replace(/\/+$/, '');
 
 async function requestWithFallback(path, payload, fallbackFn) {
   try {

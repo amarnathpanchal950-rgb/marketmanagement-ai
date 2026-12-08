@@ -35,7 +35,10 @@ class Settings:
 
     @property
     def local_store_path(self) -> Path:
-        data_dir = BASE_DIR / "data"
+        if os.getenv("VERCEL"):
+            data_dir = Path("/tmp/marketmate_data")
+        else:
+            data_dir = BASE_DIR / "data"
         data_dir.mkdir(parents=True, exist_ok=True)
         return data_dir / "local_store.json"
 
