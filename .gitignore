@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Builds & caches
+frontend/dist/
+dist/
+*.log
+
+# Environment & local secrets
+.env
+backend/.env
+frontend/.env
+*.pem
+*.key
+*serviceAccount*.json
+
+# Local runtime storage
+backend/data/
