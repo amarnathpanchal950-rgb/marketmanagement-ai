@@ -77,8 +77,9 @@ export default function CampaignPlannerPage() {
 
       <form onSubmit={handleGenerate} className="glass-card p-6 grid gap-4 md:grid-cols-12 items-end">
         <div className="md:col-span-6">
-          <label className="block text-xs font-semibold mb-1.5">What’s your main goal?</label>
+          <label htmlFor="cp-goal" className="block text-xs font-semibold mb-1.5">What’s your main goal?</label>
           <input
+            id="cp-goal"
             type="text"
             required
             value={goal}
@@ -88,8 +89,9 @@ export default function CampaignPlannerPage() {
           />
         </div>
         <div className="md:col-span-3">
-          <label className="block text-xs font-semibold mb-1.5">14-Day Budget (₹)</label>
+          <label htmlFor="cp-budget" className="block text-xs font-semibold mb-1.5">14-Day Budget (₹)</label>
           <input
+            id="cp-budget"
             type="number"
             min={0}
             value={budget}

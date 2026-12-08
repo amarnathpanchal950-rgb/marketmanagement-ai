@@ -94,8 +94,9 @@ export default function BusinessProfilePage() {
           <div className="space-y-4">
             <h2 className="font-heading text-xl font-bold">1. Business Name &amp; Type</h2>
             <div>
-              <label className="block text-xs font-medium mb-1.5">What is your shop called?</label>
+              <label htmlFor="bp-name" className="block text-xs font-medium mb-1.5">What is your shop called?</label>
               <input
+                id="bp-name"
                 type="text"
                 value={form.business_name}
                 onChange={(e) => setForm({ ...form, business_name: e.target.value })}
@@ -129,11 +130,12 @@ export default function BusinessProfilePage() {
           <div className="space-y-4">
             <h2 className="font-heading text-xl font-bold">2. Location &amp; Top Products</h2>
             <div>
-              <label className="block text-xs font-medium mb-1.5">
+              <label htmlFor="bp-location" className="block text-xs font-medium mb-1.5">
                 Neighborhood &amp; City
                 <Tooltip text="Helps AI add local hashtags and target people within 3 km of your shop." />
               </label>
               <input
+                id="bp-location"
                 type="text"
                 value={form.location}
                 onChange={(e) => setForm({ ...form, location: e.target.value })}
@@ -143,7 +145,7 @@ export default function BusinessProfilePage() {
             </div>
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="block text-xs font-medium">
+                <label htmlFor="bp-products" className="block text-xs font-medium">
                   Top 3–5 items or services (comma separated)
                 </label>
                 <button
@@ -162,6 +164,7 @@ export default function BusinessProfilePage() {
                 </button>
               </div>
               <textarea
+                id="bp-products"
                 rows={3}
                 value={form.productsText}
                 onChange={(e) => setForm({ ...form, productsText: e.target.value })}
@@ -176,10 +179,11 @@ export default function BusinessProfilePage() {
           <div className="space-y-4">
             <h2 className="font-heading text-xl font-bold">3. Customers &amp; Monthly Budget</h2>
             <div>
-              <label className="block text-xs font-medium mb-1.5">
+              <label htmlFor="bp-audience" className="block text-xs font-medium mb-1.5">
                 Who usually buys from you?
               </label>
               <input
+                id="bp-audience"
                 type="text"
                 value={form.target_audience}
                 onChange={(e) => setForm({ ...form, target_audience: e.target.value })}
@@ -188,11 +192,12 @@ export default function BusinessProfilePage() {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium mb-1.5">
+              <label htmlFor="bp-budget" className="block text-xs font-medium mb-1.5">
                 Comfortable monthly marketing budget (₹)
                 <Tooltip text="Even ₹500–₹3,000 works great for local neighborhood posts!" />
               </label>
               <input
+                id="bp-budget"
                 type="number"
                 min={0}
                 value={form.monthly_budget}

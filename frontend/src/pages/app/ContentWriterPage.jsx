@@ -173,10 +173,11 @@ export default function ContentWriterPage() {
 
             <div className="grid gap-4 sm:grid-cols-3">
               <div className="sm:col-span-2">
-                <label className="block text-xs font-semibold mb-1.5">
+                <label htmlFor="cw-product" className="block text-xs font-semibold mb-1.5">
                   3. Product or Service to Promote
                 </label>
                 <input
+                  id="cw-product"
                   type="text"
                   list="product-options"
                   value={productName}
@@ -195,8 +196,9 @@ export default function ContentWriterPage() {
                 </datalist>
               </div>
               <div>
-                <label className="block text-xs font-semibold mb-1.5">Price (₹, optional)</label>
+                <label htmlFor="cw-price" className="block text-xs font-semibold mb-1.5">Price (₹, optional)</label>
                 <input
+                  id="cw-price"
                   type="number"
                   min={0}
                   value={productPrice}
@@ -208,10 +210,11 @@ export default function ContentWriterPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold mb-1.5">
+              <label htmlFor="cw-notes" className="block text-xs font-semibold mb-1.5">
                 Optional Promo or Special Note
               </label>
               <input
+                id="cw-notes"
                 type="text"
                 value={promoNotes}
                 onChange={(e) => setPromoNotes(e.target.value)}

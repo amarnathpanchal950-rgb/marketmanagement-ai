@@ -1,5 +1,20 @@
+import { auth } from './firebase';
+
 const DEFAULT_API = import.meta.env.PROD ? '' : 'http://localhost:8000';
 const API_BASE = (import.meta.env.VITE_API_URL || DEFAULT_API).replace(/\/+$/, '');
+
+async function getAuthHeaders() {
+  const headers = { 'Content-Type': 'application/json' };
+  try {
+    if (auth?.currentUser) {
+      const token = await auth.currentUser.getIdToken();
+      if (token) headers.Authorization = `Bearer ${token}`;
+    }
+  } catch {
+    // Ignore token lookup errors for demo/offline mode
+  }
+  return headers;
+}
 
 async function requestWithFallback(path, payload, fallbackFn) {
   try {
@@ -281,9 +296,10 @@ export async function runMarketingDoctor(payload) {
 
 export async function syncDataToBackend(userId, collection, itemId, data) {
   try {
+    const headers = await getAuthHeaders();
     await fetch(`${API_BASE}/api/data/save`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers,
       body: JSON.stringify({ user_id: userId, collection, item_id: itemId, data }),
     });
   } catch {
@@ -293,8 +309,10 @@ export async function syncDataToBackend(userId, collection, itemId, data) {
 
 export async function deleteDataFromBackend(userId, collection, itemId) {
   try {
+    const headers = await getAuthHeaders();
     await fetch(`${API_BASE}/api/data/${encodeURIComponent(userId)}/${encodeURIComponent(collection)}/${encodeURIComponent(itemId)}`, {
       method: 'DELETE',
+      headers,
     });
   } catch {
     // Ignore if offline

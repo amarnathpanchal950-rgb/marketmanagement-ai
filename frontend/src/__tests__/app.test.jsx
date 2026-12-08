@@ -9,6 +9,9 @@ import { AuthProvider } from '../context/AuthContext';
 import ProtectedRoute from '../components/ProtectedRoute';
 import Tooltip from '../components/Tooltip';
 import LoginPage from '../pages/LoginPage';
+import FeaturesPage from '../pages/FeaturesPage';
+import PricingPage from '../pages/PricingPage';
+import FaqPage from '../pages/FaqPage';
 import {
   generateContent,
   suggestCampaigns,
@@ -123,5 +126,22 @@ describe('MarketMate AI Frontend Suite', () => {
     });
     expect(doctor.health_score).toBeGreaterThanOrEqual(0);
     expect(doctor.health_score).toBeLessThanOrEqual(100);
+  });
+
+  it('Multi-page public routes (Features, Pricing, FAQ) render with accessible headings', () => {
+    const { unmount } = renderWithProviders(<FeaturesPage />);
+    expect(screen.getByRole('heading', { name: /Everything Your Local Business Needs/i })).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: /Try This Tool Live/i })).toHaveLength(7);
+    unmount();
+
+    const pricing = renderWithProviders(<PricingPage />);
+    expect(screen.getByRole('heading', { name: /Honest, Small-Business Pricing/i })).toBeInTheDocument();
+    expect(screen.getByText('₹299')).toBeInTheDocument();
+    pricing.unmount();
+
+    renderWithProviders(<FaqPage />);
+    const search = screen.getByLabelText(/Search frequently asked questions/i);
+    fireEvent.change(search, { target: { value: 'Marketing Doctor' } });
+    expect(screen.getByText(/What is the AI Marketing Doctor/i)).toBeInTheDocument();
   });
 });

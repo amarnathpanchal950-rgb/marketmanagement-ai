@@ -55,8 +55,9 @@ export default function OffersPage() {
 
       <div className="glass-card p-5 flex flex-col sm:flex-row gap-3 items-end">
         <div className="flex-1 w-full">
-          <label className="block text-xs font-semibold mb-1.5">What do you want this offer to do?</label>
+          <label htmlFor="offer-goal" className="block text-xs font-semibold mb-1.5">What do you want this offer to do?</label>
           <input
+            id="offer-goal"
             type="text"
             value={goal}
             onChange={(e) => setGoal(e.target.value)}

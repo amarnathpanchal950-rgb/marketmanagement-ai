@@ -100,8 +100,9 @@ export default function MarketingDoctorPage() {
       <form onSubmit={handleAnalyze} className="glass-card p-6 space-y-4">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div className="sm:col-span-2">
-            <label className="block text-xs font-semibold mb-1.5">Campaign / Post Name</label>
+            <label htmlFor="md-name" className="block text-xs font-semibold mb-1.5">Campaign / Post Name</label>
             <input
+              id="md-name"
               type="text"
               required
               value={form.campaign_name}
@@ -110,11 +111,12 @@ export default function MarketingDoctorPage() {
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold mb-1.5">
+            <label htmlFor="md-reach" className="block text-xs font-semibold mb-1.5">
               People Reached
               <Tooltip text="How many people saw your post or ad." />
             </label>
             <input
+              id="md-reach"
               type="number"
               min={0}
               value={form.reach}
@@ -123,8 +125,9 @@ export default function MarketingDoctorPage() {
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold mb-1.5">Likes &amp; Comments</label>
+            <label htmlFor="md-eng" className="block text-xs font-semibold mb-1.5">Likes &amp; Comments</label>
             <input
+              id="md-eng"
               type="number"
               min={0}
               value={form.likes_comments}
@@ -133,8 +136,9 @@ export default function MarketingDoctorPage() {
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold mb-1.5">Link / DM Clicks</label>
+            <label htmlFor="md-clicks" className="block text-xs font-semibold mb-1.5">Link / DM Clicks</label>
             <input
+              id="md-clicks"
               type="number"
               min={0}
               value={form.link_clicks}
@@ -143,8 +147,9 @@ export default function MarketingDoctorPage() {
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold mb-1.5">Orders or Visits</label>
+            <label htmlFor="md-orders" className="block text-xs font-semibold mb-1.5">Orders or Visits</label>
             <input
+              id="md-orders"
               type="number"
               min={0}
               value={form.orders_or_visits}
@@ -153,8 +158,9 @@ export default function MarketingDoctorPage() {
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold mb-1.5">Amount Spent (₹)</label>
+            <label htmlFor="md-spent" className="block text-xs font-semibold mb-1.5">Amount Spent (₹)</label>
             <input
+              id="md-spent"
               type="number"
               min={0}
               value={form.amount_spent_inr}
@@ -163,8 +169,9 @@ export default function MarketingDoctorPage() {
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold mb-1.5">Sales Earned (₹)</label>
+            <label htmlFor="md-rev" className="block text-xs font-semibold mb-1.5">Sales Earned (₹)</label>
             <input
+              id="md-rev"
               type="number"
               min={0}
               value={form.revenue_earned_inr}
