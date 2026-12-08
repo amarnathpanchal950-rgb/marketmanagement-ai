@@ -10,6 +10,26 @@ export default function MotionBackground({ variant = 'hero' }) {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden select-none"
     >
+      {/* Aesthetic Infinity 3D Light Backdrop */}
+      <motion.div
+        animate={
+          prefersReduced
+            ? undefined
+            : {
+                scale: [1.02, 1.07, 1.02],
+                opacity: isSubtle ? [0.14, 0.19, 0.14] : [0.24, 0.32, 0.24],
+              }
+        }
+        transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
+        className={`absolute inset-0 bg-cover bg-center bg-no-repeat ${
+          isSubtle ? 'opacity-[0.15] blur-[2px]' : 'opacity-[0.26] blur-[1px]'
+        }`}
+        style={{
+          backgroundImage: "url('/bg-infinity.jpg')",
+        }}
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-slate-50/85 via-slate-50/75 to-slate-50/90 dark:from-[#070b16]/80 dark:via-[#070b16]/70 dark:to-[#070b16]/90" />
+
       {/* Perspective 3D Grid Mesh */}
       <div
         className={`absolute inset-0 ${
