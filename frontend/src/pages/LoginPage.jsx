@@ -82,8 +82,11 @@ export default function LoginPage() {
   return (
     <PageTransition className="min-h-screen relative flex items-center justify-center px-4 py-10 overflow-hidden bg-slate-50 dark:bg-[#070b16]">
       <MotionBackground variant="auth" />
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
 
-      <div className="relative z-10 w-full max-w-md space-y-5">
+      <main id="main-content" className="relative z-10 w-full max-w-md space-y-5">
         <Link
           to="/"
           className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-teal-500 dark:text-slate-300"
@@ -306,7 +309,7 @@ export default function LoginPage() {
             Protected with encrypted sessions &amp; strict privacy controls
           </div>
         </Tilt3DCard>
-      </div>
+      </main>
     </PageTransition>
   );
 }

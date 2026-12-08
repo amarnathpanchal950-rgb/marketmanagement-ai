@@ -20,7 +20,12 @@ export function ToastProvider({ children }) {
   return (
     <ToastContext.Provider value={{ addToast }}>
       {children}
-      <div className="fixed bottom-4 right-4 z-[100] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0">
+      <div
+        role="region"
+        aria-label="Notifications"
+        aria-live="polite"
+        className="fixed bottom-4 right-4 z-[100] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"
+      >
         <AnimatePresence>
           {toasts.map((toast) => {
             const Icon =
@@ -39,12 +44,13 @@ export function ToastProvider({ children }) {
             return (
               <motion.div
                 key={toast.id}
+                role={toast.type === 'error' ? 'alert' : 'status'}
                 initial={{ opacity: 0, y: 20, scale: 0.95 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 12, scale: 0.95 }}
                 className={`pointer-events-auto flex items-start gap-3 rounded-2xl border px-4 py-3 shadow-xl backdrop-blur-xl ${accent}`}
               >
-                <Icon className="h-5 w-5 shrink-0 mt-0.5 text-teal-400" />
+                <Icon className="h-5 w-5 shrink-0 mt-0.5 text-teal-400" aria-hidden="true" />
                 <p className="text-sm font-medium flex-1 leading-snug">{toast.message}</p>
                 <button
                   onClick={() => removeToast(toast.id)}

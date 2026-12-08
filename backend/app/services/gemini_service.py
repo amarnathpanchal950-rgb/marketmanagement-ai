@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 import json
+import logging
 import re
-from typing import Any, List, Optional, Type, TypeVar
+from typing import List, Optional, Type, TypeVar
 
 from pydantic import BaseModel
+
+logger = logging.getLogger(__name__)
 
 from ..config import get_settings
 from ..schemas import (
@@ -33,6 +36,7 @@ T = TypeVar("T", bound=BaseModel)
 
 
 def is_gemini_configured() -> bool:
+    """Return True when a Gemini API key is present in settings."""
     return bool(get_settings().GEMINI_API_KEY)
 
 
@@ -74,7 +78,8 @@ def _call_gemini_structured(prompt: str, response_schema: Type[T]) -> Optional[T
             return None
         data = json.loads(raw_text)
         return response_schema.model_validate(data)
-    except Exception:
+    except Exception as exc:
+        logger.warning("Gemini structured generation failed; using fallback: %s", type(exc).__name__)
         return None
 
 

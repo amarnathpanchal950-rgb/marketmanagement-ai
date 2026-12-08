@@ -7,6 +7,7 @@ import AiThinkingLoader from '../../components/AiThinkingLoader';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { segmentCustomers } from '../../services/api';
+import { CHART_TOOLTIP_STYLE } from '../../utils/chartTheme';
 
 const COLORS = ['#14b8a6', '#10b981', '#8b5cf6', '#f59e0b'];
 
@@ -55,7 +56,7 @@ export default function CustomerSegmentsPage() {
             <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
               Share of total visits &amp; orders for {business.business_name}
             </p>
-            <div className="h-72">
+            <div className="h-72" role="img" aria-label="Donut chart showing customer segment distribution">
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
                   <Pie
@@ -74,12 +75,7 @@ export default function CustomerSegmentsPage() {
                   </Pie>
                   <ReTooltip
                     formatter={(val) => [`${val}%`, 'Share']}
-                    contentStyle={{
-                      backgroundColor: '#0c1222',
-                      border: '1px solid rgba(255,255,255,0.1)',
-                      borderRadius: '12px',
-                      color: '#fff',
-                    }}
+                    contentStyle={CHART_TOOLTIP_STYLE}
                   />
                 </PieChart>
               </ResponsiveContainer>

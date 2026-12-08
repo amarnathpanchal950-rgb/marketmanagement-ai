@@ -79,7 +79,7 @@ export default function DashboardLayout() {
           </div>
         </Link>
 
-        <nav className="space-y-1">
+        <nav aria-label="Sidebar navigation" className="space-y-1">
           {SIDEBAR_ITEMS.map((item) => {
             const Icon = item.icon;
             return (

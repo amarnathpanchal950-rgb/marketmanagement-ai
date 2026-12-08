@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import logging
 from fastapi import FastAPI, Header, HTTPException, Query, Request, status
+
+logger = logging.getLogger(__name__)
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
@@ -63,6 +66,7 @@ storage = StorageService()
 @app.exception_handler(Exception)
 async def global_exception_handler(request: Request, exc: Exception):
     """Return friendly error messages without leaking internal stack traces."""
+    logger.error("Unhandled exception on %s %s: %s", request.method, request.url.path, type(exc).__name__)
     return JSONResponse(
         status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
         content={

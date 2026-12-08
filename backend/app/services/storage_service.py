@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import os
 import threading
 import uuid
@@ -11,6 +12,8 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from ..config import get_settings
+
+logger = logging.getLogger(__name__)
 
 _lock = threading.Lock()
 _firebase_app = None
@@ -35,8 +38,9 @@ def _init_firebase() -> None:
             cred = credentials.Certificate(cred_path)
             _firebase_app = firebase_admin.initialize_app(cred)
         _firestore_client = firestore.client()
-    except Exception:
+    except Exception as exc:
         # Gracefully fall back to local JSON storage
+        logger.warning("Firebase Admin init skipped; using local fallback: %s", type(exc).__name__)
         _firestore_client = None
 
 
@@ -80,7 +84,8 @@ class StorageService:
         try:
             with self.store_path.open("r", encoding="utf-8") as f:
                 return json.load(f)
-        except Exception:
+        except Exception as exc:
+            logger.warning("Could not parse local store; starting fresh: %s", type(exc).__name__)
             return {}
 
     def _write_local(self, payload: Dict[str, Any]) -> None:

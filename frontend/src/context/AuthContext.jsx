@@ -42,6 +42,15 @@ function friendlyAuthError(err) {
 
 const STORAGE_KEY = 'mm_session_v1';
 
+function buildLocalUser(email, displayName) {
+  return {
+    uid: `local_${email.replace(/[^a-zA-Z0-9]/g, '_').slice(0, 30)}`,
+    email,
+    displayName,
+    isDemo: false,
+  };
+}
+
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -105,11 +114,14 @@ export function AuthProvider({ children }) {
 
   // Persist current session to localStorage
   useEffect(() => {
-    if (user) {
+    if (!user) return;
+    try {
       localStorage.setItem(
         STORAGE_KEY,
         JSON.stringify({ user, business, products, savedPosts, checklist })
       );
+    } catch {
+      // Ignore storage quota errors in restricted browsing modes
     }
   }, [user, business, products, savedPosts, checklist]);
 
@@ -154,12 +166,7 @@ export function AuthProvider({ children }) {
       }
     }
     // Local fallback account when Firebase keys are not configured
-    const localUser = {
-      uid: `local_${email.replace(/[^a-zA-Z0-9]/g, '_').slice(0, 30)}`,
-      email,
-      displayName: email.split('@')[0],
-      isDemo: false,
-    };
+    const localUser = buildLocalUser(email, email.split('@')[0]);
     setUser(localUser);
     setBusiness({ ...DEMO_BUSINESS, business_name: `${localUser.displayName}'s Shop` });
     setProducts(DEMO_PRODUCTS.slice(0, 2));
@@ -187,12 +194,7 @@ export function AuthProvider({ children }) {
       }
     }
 
-    const localUser = {
-      uid: `local_${email.replace(/[^a-zA-Z0-9]/g, '_').slice(0, 30)}`,
-      email,
-      displayName: name.trim(),
-      isDemo: false,
-    };
+    const localUser = buildLocalUser(email, name.trim());
     setUser(localUser);
     setBusiness({ ...DEMO_BUSINESS, business_name: name.trim(), products: [] });
     setProducts([]);

@@ -19,6 +19,7 @@ import Tilt3DCard from '../../components/Tilt3DCard';
 import AnimatedCounter from '../../components/AnimatedCounter';
 import Tooltip from '../../components/Tooltip';
 import { ANALYTICS_BY_RANGE } from '../../data/demoData';
+import { CHART_TOOLTIP_STYLE } from '../../utils/chartTheme';
 
 const RANGES = ['Last 7 Days', 'Last 30 Days', 'Last 90 Days'];
 const PIE_COLORS = ['#14b8a6', '#10b981', '#8b5cf6'];
@@ -85,20 +86,13 @@ export default function AnalyticsPage() {
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="lg:col-span-7 glass-card p-6">
           <h2 className="font-heading text-base font-bold mb-4">Reach Growth ({range})</h2>
-          <div className="h-64">
+          <div className="h-64" role="img" aria-label={`Line chart showing reach growth over ${range}`}>
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={data.reachSeries}>
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.15)" />
                 <XAxis dataKey="day" stroke="#94a3b8" fontSize={12} />
                 <YAxis stroke="#94a3b8" fontSize={12} />
-                <ReTooltip
-                  contentStyle={{
-                    backgroundColor: '#0c1222',
-                    border: '1px solid rgba(255,255,255,0.1)',
-                    borderRadius: '12px',
-                    color: '#fff',
-                  }}
-                />
+                <ReTooltip contentStyle={CHART_TOOLTIP_STYLE} />
                 <Line
                   type="monotone"
                   dataKey="reach"
@@ -113,7 +107,7 @@ export default function AnalyticsPage() {
 
         <div className="lg:col-span-5 glass-card p-6">
           <h2 className="font-heading text-base font-bold mb-4">Customer Traffic Split</h2>
-          <div className="h-56">
+          <div className="h-56" role="img" aria-label="Pie chart showing customer traffic split across Instagram, WhatsApp, and Walk-ins">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                 <Pie
@@ -132,12 +126,7 @@ export default function AnalyticsPage() {
                 </Pie>
                 <ReTooltip
                   formatter={(v) => [`${v}%`, 'Share']}
-                  contentStyle={{
-                    backgroundColor: '#0c1222',
-                    border: '1px solid rgba(255,255,255,0.1)',
-                    borderRadius: '12px',
-                    color: '#fff',
-                  }}
+                  contentStyle={CHART_TOOLTIP_STYLE}
                 />
               </PieChart>
             </ResponsiveContainer>
@@ -154,20 +143,13 @@ export default function AnalyticsPage() {
 
         <div className="lg:col-span-12 glass-card p-6">
           <h2 className="font-heading text-base font-bold mb-4">Clicks &amp; Orders by Platform</h2>
-          <div className="h-64">
+          <div className="h-64" role="img" aria-label="Bar chart comparing link clicks and orders across platforms">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data.platformSeries}>
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.15)" />
                 <XAxis dataKey="platform" stroke="#94a3b8" fontSize={12} />
                 <YAxis stroke="#94a3b8" fontSize={12} />
-                <ReTooltip
-                  contentStyle={{
-                    backgroundColor: '#0c1222',
-                    border: '1px solid rgba(255,255,255,0.1)',
-                    borderRadius: '12px',
-                    color: '#fff',
-                  }}
-                />
+                <ReTooltip contentStyle={CHART_TOOLTIP_STYLE} />
                 <Bar dataKey="clicks" name="Link / DM Clicks" fill="#14b8a6" radius={[8, 8, 0, 0]} />
                 <Bar dataKey="orders" name="Orders / Visits" fill="#8b5cf6" radius={[8, 8, 0, 0]} />
               </BarChart>

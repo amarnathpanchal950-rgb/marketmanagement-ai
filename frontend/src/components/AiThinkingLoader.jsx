@@ -7,7 +7,7 @@ export default function AiThinkingLoader({
   cards = 3,
 }) {
   return (
-    <div className="space-y-5">
+    <div role="status" aria-live="polite" className="space-y-5">
       <div className="glass-card flex items-center gap-4 p-5 border-teal-500/30">
         <div className="relative flex h-12 w-12 shrink-0 items-center justify-center">
           <motion.div
